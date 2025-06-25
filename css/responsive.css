@@ -58,7 +58,7 @@
         min-width: 350px;
         max-width: 50%;
         margin: 0;
-        padding: 0 2vw 0 2vw;
+        padding: 0 0 0 2vw; /* Only left padding */
         box-sizing: border-box;
     }
     aside.d-flex {
@@ -66,9 +66,8 @@
         max-width: 50%;
         min-width: 350px;
         margin: 0;
-        padding: 0 2vw 0 2vw;
+        padding: 0 2vw 0 0; /* Only right padding */
         box-sizing: border-box;
-        border-left: 1px solid #e5e5e5;
         background: #fff;
         overflow-x: hidden;
     }
@@ -104,7 +103,6 @@
         box-sizing: border-box;
     }
     aside.d-flex {
-        border-left: none;
         background: #fff;
         overflow-x: hidden;
     }
@@ -124,5 +122,24 @@
     .btn-copy {
         max-width: 220px;
         width: 100%;
+    }
+    .copy-btn-area {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+@media (min-width: 1200px), (max-width: 1200px) {
+    #modal-message-copied, #modal-error {
+        transition: opacity 1s cubic-bezier(.4,2,.6,1), transform 0.9s cubic-bezier(.4,2,.6,1);
+    }
+    .mensaje-copiado-entrada, .modalTextError {
+        animation: fadeInDown 1s both;
+    }
+    .mensaje-copiado-salida, .modalTextErrorClose {
+        animation: fadeOutUp 1s both;
     }
 }
