@@ -1,63 +1,70 @@
-function encriptar() {
-	let copiar = document.querySelector("button#copiar")
-	let texto = document.querySelector('textarea').value;
-	let titulo = document.querySelector("h2");
-	let descripcion = document.querySelector("p");
-	let imagen = document.querySelector("div img");
-	let textoCifrado = texto
-	.replace(/e/gi, "enter")
-	.replace(/i/gi, "imes")
-	.replace(/a/gi, "ai")
-	.replace(/o/gi, "ober")
-	.replace(/u/gi, "ufat");
-	if (texto.length > 0) {
-		document.querySelector('textarea').value = textoCifrado;
-		titulo.innerText = "Texto encriptado correctamente:";
-		descripcion.innerText = textoCifrado;
-		imagen.style.display = "none";
-		copiar.style.display = "block";
-	}
-	else{
-		imagen.style.display = "block";
-		copiar.style.display = "block";
-		titulo.innerText = "Ningún mensaje fue encontrado.";
-		descripcion.innerText = "Ingresa el mensaje que deseas encriptar o desencriptar.";
-		alert("Debes ingresar al menos un caracter.");
-	}
-}
-function desencriptar() {
-	let texto = document.querySelector('textarea').value;
-	let titulo = document.querySelector("h2");
-	let descripcion = document.querySelector("p");
-	let imagen = document.querySelector("div img");
-	let textoCifrado = texto
-	.replace(/enter/gi, "e")
-	.replace(/imes/gi, "i")
-	.replace(/ai/gi, "a")
-	.replace(/ober/gi, "o")
-	.replace(/ufat/gi, "u");
-	if (texto.length > 0) {
-		document.querySelector('textarea').value = textoCifrado;
-		titulo.innerText = "Texto desencriptado correctamente:";
-		descripcion.innerText = textoCifrado;
-		imagen.style.display = "none";
-	}
-	else{
-		imagen.style.display = "block";
-		titulo.innerText = "Ningún mensaje fue encontrado.";
-		descripcion.innerText = "Ingresa el mensaje que deseas encriptar o desencriptar.";
-		alert("Debes ingresar al menos un caracter.");
-	}
+function encryptText() {
+    let copyBtn = document.querySelector("#btn-copy");
+    let inputText = document.getElementById('input-text').value;
+    let messageTitle = document.getElementById("no-message");
+    let outputText = document.getElementById("output-text");
+    let mascotImg = document.querySelector(".mascot-img img");
+    let encrypted = inputText
+        .replace(/e/gi, "enter")
+        .replace(/i/gi, "imes")
+        .replace(/a/gi, "ai")
+        .replace(/o/gi, "ober")
+        .replace(/u/gi, "ufat");
+    if (inputText.length > 0) {
+        outputText.value = encrypted;
+        messageTitle.innerText = "Text encrypted successfully:";
+        mascotImg.style.display = "none";
+        outputText.style.display = "block";
+        copyBtn.style.display = "flex";
+    } else {
+        mascotImg.style.display = "block";
+        outputText.value = "";
+        messageTitle.innerText = "No message found";
+        copyBtn.style.display = "none";
+        alert("Please enter at least one character.");
+    }
 }
 
-document.getElementById("copiar").onclick = function() {
-    var copyTextarea = document.createElement("textarea");
-    copyTextarea.style.position = "fixed";
-    copyTextarea.style.opacity = "0";
-    copyTextarea.textContent = document.querySelector('textarea').value;
-    document.body.appendChild(copyTextarea);
-    copyTextarea.select();
-    document.execCommand("copy");
-    document.body.removeChild(copyTextarea);
-    document.querySelector('textarea').value = "";
+function decryptText() {
+    let copyBtn = document.querySelector("#btn-copy");
+    let inputText = document.getElementById('input-text').value;
+    let messageTitle = document.getElementById("no-message");
+    let outputText = document.getElementById("output-text");
+    let mascotImg = document.querySelector(".mascot-img img");
+    let decrypted = inputText
+        .replace(/enter/gi, "e")
+        .replace(/imes/gi, "i")
+        .replace(/ai/gi, "a")
+        .replace(/ober/gi, "o")
+        .replace(/ufat/gi, "u");
+    if (inputText.length > 0) {
+        outputText.value = decrypted;
+        messageTitle.innerText = "Text decrypted successfully:";
+        outputText.style.display = "block";
+        mascotImg.style.display = "none";
+        copyBtn.style.display = "flex";
+    } else {
+        mascotImg.style.display = "block";
+        outputText.value = "";
+        messageTitle.innerText = "No message found";
+        copyBtn.style.display = "none";
+        alert("Please enter at least one character.");
+    }
 }
+
+document.getElementById("btn-encrypt").onclick = encryptText;
+document.getElementById("btn-decrypt").onclick = decryptText;
+document.getElementById("btn-copy").onclick = function() {
+    let outputText = document.getElementById("output-text");
+    outputText.removeAttribute("disabled");
+    outputText.select();
+    navigator.clipboard.writeText(outputText.value);
+    outputText.setAttribute("disabled", true);
+    outputText.blur();
+    let messageTitle = document.getElementById("no-message");
+    messageTitle.innerText = "Text copied to clipboard!";
+    setTimeout(() => {
+        messageTitle.innerText = "No message found";
+    }, 1500);
+};
+
