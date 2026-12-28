@@ -1,93 +1,77 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="light">
 <head>
-    <meta charset="UTF-8">
-	<meta name="description" content="Encrypter and Decrypter for text messages.">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/estilos.css">
-    <link rel="stylesheet" href="css/responsive.css">
-    <title>Encriptador de Texto Alura LATAM</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encriptador de texto</title>
+  <meta name="description" content="Encripta y desencripta mensajes cambiando cada vocal por una clave.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.1/wdth.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/color-mode.js"></script>
 </head>
+<body>
+  <header class="navbar border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="./">Encriptador</a>
+      <div class="d-flex">
+        <button class="btn btn-link" type="button" data-toggle-color-mode aria-label="Cambiar entre tema claro y oscuro"><i class="bi bi-circle-half" aria-hidden="true"></i></button>
+        <a class="btn btn-link" href="https://github.com/Jose-Angel-Sanchez/proyectoEncriptador" aria-label="Código en GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </header>
 
-<body class="d-flex">
-    <header>
-        <div class="logo">
-            <a href="index.html">
-                <img src="./img/Vector.png" alt="Alura Logo">
-            </a>
+  <main class="container py-5">
+    <h1 class="display-5 mb-3">Esconde un mensaje entre sus vocales</h1>
+    <p class="lead mb-5">Cada vocal se cambia por una clave. Quien conozca las cinco claves puede recuperar el texto original.</p>
+
+    <div class="row g-4">
+      <form class="col-lg-6" id="cipher-form" novalidate>
+        <label class="form-label" for="input-text">Tu texto</label>
+        <textarea class="form-control form-control-lg cipher-box" id="input-text" aria-describedby="input-help input-error" autocapitalize="none" spellcheck="false" placeholder="hola mundo"></textarea>
+        <p class="form-text" id="input-help">Solo minúsculas y espacios, sin acentos.</p>
+        <div class="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2" id="input-error" role="alert" hidden>
+          <span id="input-error-text"></span>
+          <button class="btn btn-sm btn-outline-primary" id="clean" type="button">Corregir texto</button>
         </div>
-    </header>
-    <main>
-        <div class="container d-flex">
-            <form action="#" >
-                <div class="text-area">
-                    <textarea name="plain-text" class="d-flex" id="input-text" placeholder="Enter your text here"></textarea>
-                </div>
-                <div class="area-btn">
-                    <div class="area-message d-flex">
-                        <i class="bi-exclamation-circle-fill"></i>
-                        <p>Only lowercase letters without accents.</p>
-                    </div>
-                    <div class="btn d-flex">
-                        <button type="button" class="btn-encrypt" id="btn-encrypt">Encrypt</button>
-                        <button type="button" class="btn-decrypt" id="btn-decrypt">Decrypt</button>
-                    </div>
-                </div>
-            </form>
-            <div id="modal-error" class="modalTextError">
-                <div class="modal-error-header d-flex">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi-exclamation-triangle-fill" viewBox="0 0 20 20">
-                        <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
-                    </svg>
-                    <h3>ERROR!</h3>
-                    <button class="btn-close" id="error-message">X</button>
-                </div>
-                <div class="modal-error-body">
-                    <h4>You have entered an invalid character. Please note:</h4>
-                    <ul>
-                        <li>Do not enter uppercase letters</li>
-                        <li>Do not enter numbers</li>
-                        <li>Do not enter accents</li>
-                        <li>Do not enter exclamation marks</li>
-                        <li>Do not enter question marks</li>
-                    </ul>
-                </div>
-            </div>
+        <div class="d-grid d-sm-flex gap-2">
+          <button class="btn btn-primary" type="submit" value="encrypt">Encriptar</button>
+          <button class="btn btn-outline-primary" type="submit" value="decrypt">Desencriptar</button>
         </div>
-    </main>
-    <aside class="d-flex">
-        <div class="mascot-img">
-            <img src="./img/muneco.png" alt="Search mascot">
-        </div>
-        <div class="output-message">
-            <p id="no-message">No message found</p>
-            <textarea name="encrypted-text" id="output-text"
-                placeholder="Enter the text you want to encrypt or decrypt" disabled></textarea>
-        </div>
-        <div class="copy-btn-area">
-            <button class="btn-copy btn-copyText" id="btn-copy">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" id="clipboard" class="bi-clipboard clipboard" viewBox="0 0 16 16">
-                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
-                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" id="clipboard-check" class="bi-clipboard-check clipboard" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
-                    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
-                    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
-                </svg>
-                <span id="text-copy">Copy</span>    
-            </button>
-        </div>
-        <div id="modal-message-copied" class="mensaje-copiado-entrada">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi-clipboard-check-fill" viewBox="0 0 16 16">
-                <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
-                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
-            </svg>
-            <p>Text successfully copied to clipboard!</p>
-        </div>
-    </aside>
-    <script src="script.js"></script>
+      </form>
+
+      <section class="col-lg-6" aria-labelledby="output-label">
+        <h2 class="form-label fs-6 lh-base" id="output-label">Resultado</h2>
+        <output class="card card-body fs-5 cipher-box mb-3" id="output-text" for="input-text"><span class="text-body-secondary">Aquí aparecerá el texto, con las vocales que cambiaron resaltadas.</span></output>
+        <button class="btn btn-outline-primary" id="copy" type="button" disabled><i class="bi bi-copy me-2" aria-hidden="true"></i>Copiar resultado</button>
+      </section>
+    </div>
+
+    <section class="mt-5 pt-4 border-top" aria-labelledby="rules">
+      <h2 class="h4 mb-3" id="rules">Las cinco claves</h2>
+      <dl class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-3">
+        <div class="col rule"><dt>a</dt><dd><mark>ai</mark></dd></div>
+        <div class="col rule"><dt>e</dt><dd><mark>enter</mark></dd></div>
+        <div class="col rule"><dt>i</dt><dd><mark>imes</mark></dd></div>
+        <div class="col rule"><dt>o</dt><dd><mark>ober</mark></dd></div>
+        <div class="col rule"><dt>u</dt><dd><mark>ufat</mark></dd></div>
+      </dl>
+      <p class="text-body-secondary">Es un ejercicio de sustitución, no un cifrado seguro. No lo uses para contraseñas ni datos personales.</p>
+    </section>
+  </main>
+
+  <footer class="border-top py-4">
+    <div class="container text-body-secondary">Reto del programa Alura ONE, por <a href="https://jacsportfolio.vercel.app">José Angel Cambranis Sánchez</a>.</div>
+  </footer>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-body"></div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
-
 </html>

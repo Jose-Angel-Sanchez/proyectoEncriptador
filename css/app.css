@@ -1,0 +1,25 @@
+.form-control.cipher-box,
+.card.cipher-box {
+  min-height: 14rem;
+}
+
+#output-text {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rule {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.rule dt {
+  font-weight: 750;
+}
+
+.rule dd {
+  margin: 0;
+}
